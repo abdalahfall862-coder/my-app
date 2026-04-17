@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Task-manager</title>
+</head>
+
+<body class="bg-gray-200">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-100 p-4 rounded-md shadow-md">
+    <div class="container mx-auto flex items-center justify-between">
+
+        <a href="#" class="text-black text-lg font-bold">Task-Manager</a>
+
+        <div class="flex space-x-2 rounded-full border-2 border-gray-300 p-1">
+
+            <button id="allBtn"
+                class="navbtn active text-black px-3 rounded-full hover:bg-blue-400">
+                Toutes
+            </button>
+
+            <button id="completedBtn"
+                class="navbtn text-black px-3 rounded-full hover:bg-blue-400">
+                Complétées
+            </button>
+
+            <button id="activeBtn"
+                class="navbtn text-black px-3 rounded-full hover:bg-blue-400">
+                En cours
+            </button>
+
+        </div>
+    </div>
+</nav>
+
+<!-- INPUT -->
+<section class="mt-4 bg-gray-100 p-4 rounded-md shadow-md max-w-xl mx-auto">
+
+    <input id="taskInput"
+        type="text"
+        placeholder="Enter task name..."
+        class="w-full p-2 rounded border border-gray-300 bg-gray-50">
+
+    <button id="addBtn"
+        class="mt-3 w-full bg-gray-800 text-white p-2 rounded hover:bg-gray-700">
+        + Create Task
+    </button>
+
+</section>
+
+<!-- TASK LIST -->
+<section class="mt-6 max-w-2xl mx-auto">
+
+    <table class="w-full bg-white shadow-md rounded-md">
+        <tbody id="taskList">
+        </tbody>
+    </table>
+
+</section>
+
+
+    <!-- FIREBASE -->
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+</html>
