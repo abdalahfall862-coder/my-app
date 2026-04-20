@@ -134,3 +134,85 @@ function loadTasks() {
 
 loadTasks();
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+import { 
+  getAuth, 
+  signInWithEmailAndPassword, 
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCqPh8sru3AQNDCY5jHSq_R3X2fZq3rQBA",
+  authDomain: "my-app-8c91d.firebaseapp.com",
+  projectId: "my-app-8c91d",
+  storageBucket: "my-app-8c91d.firebasestorage.app",
+  messagingSenderId: "290454830243",
+  appId: "1:290454830243:web:09db95ca35ede0535c5316",
+  measurementId: "G-CQYWBS367X"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Sélection sections
+const loginSection = document.getElementById("login-section");
+const appSection = document.getElementById("app-section");
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+
+        loginSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+
+    } catch (error) {
+        document.getElementById("message").innerText = error.message;
+    }
+});
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+
+    // afficher login / cacher app
+    loginSection.classList.remove("hidden");
+    appSection.classList.add("hidden");
+});
+
+// AUTH STATE (important)
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        loginSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+    } else {
+        loginSection.classList.remove("hidden");
+        appSection.classList.add("hidden");
+    }
+});
+
+import { createUserWithEmailAndPassword } 
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// SIGNUP
+document.getElementById("signupBtn").addEventListener("click", async () => {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        document.getElementById("message").innerText = " Compte créé avec succès !";
+    } catch (error) {
+        document.getElementById("message").innerText = error.message;
+    }
+});
+
+console.log(loginSection);
+
