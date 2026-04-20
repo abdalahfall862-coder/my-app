@@ -8,7 +8,6 @@ import {
   deleteDoc, doc, query, where, updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// ✅ TOUTES les variables DOM déclarées ici, avant tout le reste
 const buttons = document.querySelectorAll(".navbtn");
 const addBtn = document.getElementById('addBtn');
 const taskInput = document.getElementById('taskInput');
